@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ auditoria-vps
+# auditoria-vps
 
 **Reviso mis propios servidores como lo haría un analista de SOC, documento lo que encuentro y poco a poco lo automatizo.**
 
@@ -12,7 +12,7 @@
 
 ---
 
-## 🎯 ¿De qué va esto?
+## ¿De qué va esto?
 
 Tengo un VPS expuesto a internet que uso para mis laboratorios: una VPN propia, un servidor de juego y monitoreo. Cualquier máquina pública recibe escaneos todo el día, así que la pregunta de fondo es simple:
 
@@ -22,7 +22,7 @@ Aquí respondo esa pregunta con evidencia, no con suposiciones. Cada revisión t
 
 Es la continuación de mi [Arch Linux Lab](https://github.com/Charlie0010101/arch-lab): allá construí la base, aquí la opero y la defiendo.
 
-## 🗺️ Roadmap
+## Roadmap
 
 - [x] **Fase 0 — Triage manual.** Revisar accesos, persistencia y superficie expuesta a mano, entender cada comando y escribir el primer reporte.
 - [ ] **Fase 1 — Script de triage.** Convertir la revisión manual en `triage.sh`, que guarde la evidencia por fecha.
@@ -30,13 +30,13 @@ Es la continuación de mi [Arch Linux Lab](https://github.com/Charlie0010101/arc
 - [ ] **Fase 3 — Reporte semanal.** Generar un resumen automático con cambios, hallazgos y novedades de seguridad relevantes.
 - [ ] **Fase 4 — Varios servidores.** Que todo lo anterior funcione igual en cualquier VPS que tenga.
 
-## 📑 Reportes
+## Reportes
 
 | Fecha | Reporte | Veredicto |
 |---|---|---|
 | 2026-12-01 | [Triage inicial del VPS](reportes/2026-12-01_triage-inicial.md) | Sin indicios de compromiso · 10 hallazgos de configuración, 9 corregidos |
 
-## 🔍 Cómo hago un triage
+## Cómo hago un triage
 
 Tres preguntas, siempre en este orden:
 
@@ -68,7 +68,7 @@ nft list tables
 
 Cada puerto en escucha se compara contra tres capas: lo que escucha el sistema, lo que permite el firewall del host y lo que permite el firewall del proveedor.
 
-## 🧠 Reglas que sigo
+## Reglas que sigo
 
 - **Contrastar antes de conjeturar.** `systemctl status` puede mentir; `ss`, `ls` y los logs mandan.
 - **Leer la unidad antes de tocarla.** Un `disable --now` ejecuta el `ExecStop` del servicio, y eso puede tener efectos que no esperas.
@@ -76,11 +76,11 @@ Cada puerto en escucha se compara contra tres capas: lo que escucha el sistema, 
 - **Lo que funciona por un permiso demasiado amplio no está bien configurado.** Si al cerrar el permiso algo se rompe, faltaba una regla explícita.
 - **Parche instalado ≠ parche activo.** Un kernel nuevo no sirve hasta reiniciar.
 
-## ⚖️ Alcance
+## Alcance
 
 Solo reviso infraestructura que es mía. Los valores como `<IP_VPS>` o `<PUERTO_SSH>` son genéricos.
 
-## 🛠️ Herramientas
+## Herramientas
 
 `Ubuntu Server` · `OpenSSH` · `ufw` · `nftables` · `iptables-nft` · `fail2ban` · `Podman` · `WireGuard` · `Xray` · `netdata` · `journalctl` · `ss` · `systemd`
 
